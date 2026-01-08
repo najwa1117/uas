@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Bentuk - Dunia Bermain</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .game-container {
+            border-color: var(--color-yellow);
+        }
+
+        .target-shape {
+            font-size: 8rem;
+            margin: 1rem 0;
+            color: #333;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 5px 5px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            font-size: 1.5rem;
+            /* For text */
+        }
+
+        .shape-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <a href="../index.html" class="btn-back">⬅ Kembali</a>
+
+        <div class="game-container">
+            <h1>🔶 Pilih Bentuk</h1>
+            <p>Manakah bentuk yang cocok dengan nama ini?</p>
+
+            <h2 id="questionText" style="font-size: 2.5rem; color: var(--color-blue);">...</h2>
+
+            <div id="optionsContainer" class="options-grid"></div>
+
+            <div id="feedback" class="feedback-msg"></div>
+
+            <button id="nextBtn" class="option-btn"
+                style="background: var(--color-yellow); margin-top:1rem; display:none;">Selanjutnya ➡</button>
+        </div>
+    </div>
+
+    <script src="../js/game-core.js"></script>
+    <script src="../js/pilih-bentuk.js"></script>
+</body>
+
+</html>

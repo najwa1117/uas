@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Warna - Dunia Bermain</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .game-container {
+            border-color: var(--color-red);
+        }
+
+        .color-display {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 2rem auto;
+            border: 5px solid #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.5s ease;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background: #f9f9f9;
+            transform: scale(1.05);
+            border-color: var(--color-red);
+        }
+
+        .option-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <a href="../index.html" class="btn-back">⬅ Kembali</a>
+
+        <div class="game-container">
+            <h1>🎨 Tebak Warna</h1>
+            <p>Warnaapakah ini?</p>
+
+            <div id="colorDisplay" class="color-display"></div>
+
+            <div id="optionsContainer" class="options-grid">
+                <!-- Options will be generated here -->
+            </div>
+
+            <div id="feedback" class="feedback-msg"></div>
+
+            <button id="nextBtn" class="option-btn"
+                style="background: var(--color-yellow); margin-top:1rem; display:none;">Main Lagi ➡</button>
+        </div>
+    </div>
+
+    <script src="../js/game-core.js"></script>
+    <script src="../js/tebak-warna.js"></script>
+</body>
+
+</html>

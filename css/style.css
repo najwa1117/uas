@@ -1,0 +1,383 @@
+:root {
+    --bg-color: #f0f8ff;
+    --text-color: #2c3e50;
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    --hover-transform: translateY(-5px);
+
+    --color-red: #FF6B6B;
+    --color-blue: #4ECDC4;
+    --color-green: #2ecc71;
+    --color-yellow: #FFD93D;
+    --overlay-bg: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-image: radial-gradient(#e0e7ff 2px, transparent 2px);
+    background-size: 30px 30px;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3rem;
+    animation: fadeInDown 1s ease;
+}
+
+header h1 {
+    font-size: 3rem;
+    color: #FF6B6B;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 0px #ffeaa7;
+}
+
+header p {
+    font-size: 1.5rem;
+    color: #555;
+}
+
+.game-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    width: 100%;
+}
+
+.game-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid transparent;
+}
+
+.game-card:hover {
+    transform: var(--hover-transform) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.game-card .icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.game-card:hover .icon {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.game-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.game-card p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* Card Specific Colors */
+.card-red {
+    border-color: var(--color-red);
+}
+
+.card-red:hover {
+    background-color: #fff5f5;
+}
+
+.card-red h2 {
+    color: var(--color-red);
+}
+
+.card-blue {
+    border-color: var(--color-blue);
+}
+
+.card-blue:hover {
+    background-color: #f0fffe;
+}
+
+.card-blue h2 {
+    color: var(--color-blue);
+}
+
+.card-green {
+    border-color: var(--color-green);
+}
+
+.card-green:hover {
+    background-color: #f0fff4;
+}
+
+.card-green h2 {
+    color: var(--color-green);
+}
+
+.card-yellow {
+    border-color: var(--color-yellow);
+}
+
+.card-yellow:hover {
+    background-color: #fffdf0;
+}
+
+.card-yellow h2 {
+    color: #f1c40f;
+}
+
+footer {
+    margin-top: auto;
+    padding-top: 3rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Game Page Specifics */
+.game-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 25px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+    border: 5px solid;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    background: #eee;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    transition: background 0.2s;
+}
+
+.btn-back:hover {
+    background: #ddd;
+}
+
+.feedback-msg {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    min-height: 40px;
+}
+
+.correct {
+    color: var(--color-green);
+    animation: bounce 0.5s;
+}
+
+.incorrect {
+    color: var(--color-red);
+    animation: shake 0.5s;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-20px);
+    }
+
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    50% {
+        transform: translateX(10px);
+    }
+
+    75% {
+        transform: translateX(-10px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .game-menu {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-btn {
+    background: var(--color-blue);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 1rem;
+    width: 100%;
+    font-family: inherit;
+    font-weight: bold;
+    transition: transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.modal-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    margin-top: 0.5rem;
+}
+
+.input-group {
+    margin: 1.5rem 0;
+    font-size: 1.5rem;
+}
+
+.num-input {
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    width: 80px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    text-align: center;
+}
+
+/* Score Board */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin: 1.5rem 0;
+}
+
+.score-item {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 15px;
+    width: 45%;
+}
+
+.score-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.correct-color h3 {
+    color: var(--color-green);
+    font-size: 2rem;
+}
+
+.wrong-color h3 {
+    color: var(--color-red);
+    font-size: 2rem;
+}
+
+.fadeIn {
+    animation: fadeIn 0.5s ease;
+}
+
+.bounceIn {
+    animation: fadeInDown 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

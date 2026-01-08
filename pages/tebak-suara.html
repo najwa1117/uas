@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tebak Suara Hewan - Dunia Bermain</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .game-container {
+            border-color: var(--color-blue);
+        }
+
+        .sound-btn {
+            background-color: var(--color-blue);
+            color: white;
+            border: none;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            font-size: 3rem;
+            cursor: pointer;
+            margin: 2rem auto;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.7);
+            }
+
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 20px rgba(78, 205, 196, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(78, 205, 196, 0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <a href="../index.html" class="btn-back">⬅ Kembali</a>
+
+        <div class="game-container">
+            <h1>🦁 Tebak Suara</h1>
+            <p>Klik tombol untuk mendengar suara, lalu tebak hewannya!</p>
+
+            <button id="playBtn" class="sound-btn">🔊</button>
+            <audio id="audioPlayer"></audio>
+
+            <div id="optionsContainer" class="options-grid"></div>
+
+            <div id="feedback" class="feedback-msg"></div>
+
+            <button id="nextBtn" class="option-btn"
+                style="background: var(--color-yellow); margin-top:1rem; display:none;">Hewan Lain ➡</button>
+        </div>
+    </div>
+
+    <script src="../js/game-core.js"></script>
+    <script src="../js/tebak-suara.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Susun Huruf - Dunia Bermain</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .game-container {
+            border-color: var(--color-green);
+        }
+
+        .word-display {
+            font-size: 2rem;
+            margin: 1rem 0;
+            min-height: 50px;
+            letter-spacing: 5px;
+            color: #555;
+        }
+
+        .slots-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .letter-slot {
+            width: 50px;
+            height: 50px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: #fdfdfd;
+            cursor: pointer;
+        }
+
+        .pool-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .letter-btn {
+            width: 50px;
+            height: 50px;
+            background: var(--color-green);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #27ae60;
+            transition: all 0.1s;
+        }
+
+        .letter-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #27ae60;
+        }
+
+        .mode-selector {
+            margin-bottom: 2rem;
+        }
+
+        .mode-btn {
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            border: 2px solid var(--color-green);
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .mode-btn.active {
+            background: var(--color-green);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <a href="../index.html" class="btn-back">⬅ Kembali</a>
+
+        <div class="game-container">
+            <h1>🔤 Susun Huruf</h1>
+
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="setMode('latin')">🔤 Indonesia</button>
+                <button class="mode-btn" onclick="setMode('hijaiyah')">🕌 Hijaiyah</button>
+            </div>
+
+            <p id="instruction">Susunlah kata berikut:</p>
+            <h2 id="clueText">BUKU</h2>
+
+            <div id="slots" class="slots-container"></div>
+            <div id="pool" class="pool-container"></div>
+
+            <div id="feedback" class="feedback-msg"></div>
+
+            <button id="nextBtn" class="option-btn"
+                style="background: var(--color-yellow); margin-top:1rem; display:none;">Kata Selanjutnya ➡</button>
+        </div>
+    </div>
+
+    <script src="../js/game-core.js"></script>
+    <script src="../js/susun-huruf.js"></script>
+</body>
+
+</html>
